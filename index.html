@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jeeves × Ísimo — Propuesta Platinum 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Inter+Tight:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#0B0B0E; --bg-2:#111115; --bg-3:#18181E; --bg-4:#1E1E26;
+  --border:rgba(255,255,255,0.08); --border-lg:rgba(255,255,255,0.12);
+  --white:#FFFFFF; --off-white:#F2F2F5; --gray-1:#A0A0B0; --gray-2:#6B6B7E;
+  --green:#00D68F; --green-bg:rgba(0,214,143,0.08); --red:#FF4D4F;
+  --blue:#4C6FFF; --gold:#C9A84C; --gold-lt:#E8C96A;
+  --r:14px; --r-lg:20px; --r-xl:28px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--white);overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:200;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;background:rgba(11,11,14,0.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);}
+.nav-logo{display:flex;align-items:center;gap:10px;}
+.nav-wordmark{font-family:'Inter Tight',sans-serif;font-size:20px;font-weight:800;color:var(--white);letter-spacing:-0.5px;}
+.nav-links{display:flex;gap:24px;list-style:none;}
+.nav-links a{font-size:13px;font-weight:500;color:var(--gray-1);text-decoration:none;transition:color .2s;}
+.nav-links a:hover{color:var(--white);}
+.nav-cta{background:var(--white);color:var(--bg);padding:8px 20px;border-radius:100px;font-size:13px;font-weight:600;text-decoration:none;transition:opacity .2s;}
+.nav-cta:hover{opacity:.85;}
+
+.hero{min-height:100vh;padding:120px 40px 80px;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;overflow:hidden;}
+.hero-glow{position:absolute;top:-200px;left:50%;transform:translateX(-50%);width:900px;height:700px;background:radial-gradient(ellipse,rgba(76,111,255,.07) 0%,transparent 65%);pointer-events:none;}
+.hero-glow-2{position:absolute;top:200px;left:50%;transform:translateX(-50%);width:600px;height:400px;background:radial-gradient(ellipse,rgba(0,214,143,.04) 0%,transparent 70%);pointer-events:none;}
+.pill{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.06);border:1px solid var(--border-lg);border-radius:100px;padding:5px 14px;font-size:12px;font-weight:500;color:var(--gray-1);margin-bottom:28px;animation:up .7s ease both;}
+.pill-dot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:blink 2s infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.4}}
+.hero h1{font-family:'Inter Tight',sans-serif;font-size:clamp(52px,7vw,88px);font-weight:900;line-height:.95;letter-spacing:-3px;margin-bottom:24px;animation:up .7s .1s ease both;}
+.hero h1 .gr{background:linear-gradient(135deg,#fff 0%,rgba(255,255,255,.5) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero h1 .gl{background:linear-gradient(135deg,var(--green) 0%,#00B8F9 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-sub{font-size:18px;font-weight:400;color:var(--gray-1);max-width:520px;line-height:1.65;margin-bottom:20px;animation:up .7s .2s ease both;}
+.hero-value-prop{max-width:620px;margin-bottom:36px;animation:up .7s .25s ease both;background:rgba(0,214,143,.05);border:1px solid rgba(0,214,143,.15);border-radius:var(--r-lg);padding:16px 24px;text-align:center;}
+.hero-value-prop p{font-size:15px;color:rgba(255,255,255,.85);line-height:1.65;font-weight:400;}
+.hero-value-prop strong{color:var(--green);font-weight:600;}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;animation:up .7s .3s ease both;margin-bottom:72px;}
+.btn-primary{background:var(--white);color:var(--bg);padding:13px 28px;border-radius:100px;font-size:14px;font-weight:600;text-decoration:none;transition:opacity .2s,transform .2s;}
+.btn-primary:hover{opacity:.88;transform:translateY(-2px);}
+.btn-secondary{background:rgba(255,255,255,.06);color:var(--white);padding:13px 28px;border-radius:100px;font-size:14px;font-weight:500;border:1px solid var(--border-lg);text-decoration:none;transition:border-color .2s;}
+.btn-secondary:hover{border-color:rgba(255,255,255,.3);}
+.hero-stats{display:flex;gap:48px;flex-wrap:wrap;justify-content:center;padding-top:40px;border-top:1px solid var(--border);width:100%;max-width:700px;animation:up .7s .4s ease both;}
+.hs-num{font-family:'Inter Tight',sans-serif;font-size:34px;font-weight:800;letter-spacing:-1px;}
+.hs-lbl{font-size:13px;color:var(--gray-1);margin-top:2px;}
+@keyframes up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* CARDS SHOWCASE */
+.cards-showcase{padding:0 40px 80px;display:flex;flex-direction:column;align-items:center;}
+.cards-strip{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-bottom:40px;}
+.card-wrap{text-align:center;position:relative;}
+.card-tag-top{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--bg-3);border:1px solid var(--border-lg);border-radius:100px;padding:3px 12px;font-size:11px;font-weight:600;color:var(--gray-1);white-space:nowrap;z-index:5;}
+.crd{width:272px;height:172px;border-radius:16px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;filter:drop-shadow(0 20px 40px rgba(0,0,0,.55));transition:transform .4s;}
+.crd:hover{transform:translateY(-8px) rotate(1deg);}
+.crd-black{background:linear-gradient(135deg,#1a1a2e,#0d0d1a);border:1px solid rgba(201,168,76,.4);box-shadow:0 0 40px rgba(201,168,76,.1);}
+.crd-corp{background:linear-gradient(135deg,#151520,#0b0b14);border:1px solid rgba(255,255,255,.1);}
+.crd-virtual{background:linear-gradient(135deg,#0d1535,#060c24);border:1px solid rgba(76,111,255,.3);}
+.crd-shine{position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.04) 0%,transparent 50%,rgba(255,255,255,.02) 100%);}
+.crd-top{display:flex;justify-content:space-between;align-items:flex-start;}
+.crd-chip{width:32px;height:24px;background:linear-gradient(135deg,#c9a84c,#e8c96a);border-radius:3px;}
+.crd-lion{font-size:18px;line-height:1;}
+.crd-star{font-size:20px;color:rgba(255,255,255,.9);}
+.crd-badge-we{font-size:7px;font-weight:700;letter-spacing:.12em;color:rgba(201,168,76,.9);text-transform:uppercase;border:1px solid rgba(201,168,76,.3);border-radius:100px;padding:2px 7px;background:rgba(201,168,76,.08);}
+.crd-badge-corp{font-size:7px;font-weight:600;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.1em;}
+.crd-badge-virt{font-size:7px;font-weight:600;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.1em;}
+.crd-mid{}
+.crd-num{font-family:'Inter',monospace;font-size:10px;color:rgba(255,255,255,.45);letter-spacing:3px;margin-bottom:4px;}
+.crd-name{font-size:11px;font-weight:600;color:rgba(255,255,255,.8);letter-spacing:.04em;}
+.crd-bot{display:flex;justify-content:space-between;align-items:flex-end;}
+.crd-lbl{font-size:6px;text-transform:uppercase;letter-spacing:.12em;}
+.crd-lbl-gold{color:rgba(201,168,76,.65);}
+.crd-lbl-std{color:rgba(255,255,255,.3);}
+.mc-duo{display:flex;}
+.mc-c{width:22px;height:22px;border-radius:50%;}
+.mc-r{background:rgba(235,0,27,.9);}
+.mc-o{background:rgba(247,158,27,.9);margin-left:-7px;}
+.card-caption{font-size:12px;color:var(--gray-2);margin-top:10px;}
+
+/* SECTIONS */
+.s{padding:80px 40px;max-width:1200px;margin:0 auto;}
+.s-dark{background:var(--bg-2);}
+hr.div{border:none;height:1px;background:var(--border);}
+
+.s-label{display:flex;align-items:center;gap:10px;font-family:'Inter',monospace;font-size:11px;font-weight:600;color:var(--gray-2);letter-spacing:.18em;text-transform:uppercase;margin-bottom:16px;}
+.s-label::before{content:'';width:20px;height:1px;background:var(--gray-2);}
+.s-h{font-family:'Inter Tight',sans-serif;font-size:clamp(30px,4.5vw,52px);font-weight:800;letter-spacing:-1.5px;line-height:1.05;margin-bottom:16px;}
+.s-h .accent{color:var(--green);}
+.s-p{font-size:16px;color:var(--gray-1);line-height:1.7;max-width:580px;margin-bottom:56px;}
+
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+
+.fc{background:var(--bg-3);border:1px solid var(--border);border-radius:var(--r-lg);padding:28px;transition:border-color .25s,transform .25s;}
+.fc:hover{border-color:rgba(255,255,255,.2);transform:translateY(-3px);}
+.fc.green-tint{border-color:rgba(0,214,143,.15);background:rgba(0,214,143,.03);}
+.fc.span2{grid-column:span 2;}
+.fc-icon{width:44px;height:44px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:18px;}
+.fc h3{font-size:16px;font-weight:700;margin-bottom:8px;}
+.fc p{font-size:13px;color:var(--gray-1);line-height:1.65;}
+.big-num{font-family:'Inter Tight',sans-serif;font-size:42px;font-weight:800;letter-spacing:-1.5px;color:var(--green);}
+
+.tag{display:inline-flex;align-items:center;gap:5px;border-radius:100px;padding:3px 10px;font-size:11px;font-weight:600;}
+.tag-green{background:var(--green-bg);color:var(--green);border:1px solid rgba(0,214,143,.2);}
+.tag-red{background:rgba(255,77,79,.08);color:#FF6B6B;border:1px solid rgba(255,77,79,.2);}
+.tag-gold{background:rgba(201,168,76,.1);color:var(--gold-lt);border:1px solid rgba(201,168,76,.2);}
+
+/* COMPARISON */
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.cmp-col{border-radius:var(--r-lg);padding:32px;}
+.cmp-col.before{background:rgba(255,77,79,.04);border:1px solid rgba(255,77,79,.12);}
+.cmp-col.after{background:rgba(0,214,143,.04);border:1px solid rgba(0,214,143,.15);}
+.cmp-col h3{font-size:18px;font-weight:700;margin-bottom:20px;}
+.cmp-items{display:flex;flex-direction:column;gap:11px;}
+.cmp-item{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:var(--gray-1);line-height:1.55;}
+.cmp-item .ic{font-size:15px;flex-shrink:0;margin-top:1px;}
+
+.ai-banner{background:linear-gradient(135deg,var(--bg-4),var(--bg-3));border:1px solid var(--border-lg);border-radius:var(--r-xl);padding:36px 40px;margin-top:24px;display:flex;gap:28px;align-items:flex-start;}
+.ai-banner .ai-em{font-size:44px;flex-shrink:0;}
+.ai-banner h3{font-size:20px;font-weight:700;margin-bottom:8px;}
+.ai-banner p{font-size:14px;color:var(--gray-1);line-height:1.65;}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px;}
+.chip{background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:100px;font-size:12px;font-weight:500;color:var(--gray-1);padding:4px 12px;}
+
+/* ═══ CALCULADORA v3 ═══ */
+.trm-bar{background:linear-gradient(90deg,rgba(0,214,143,.08),rgba(76,111,255,.05));border:1px solid rgba(0,214,143,.2);border-radius:var(--r-lg);padding:16px 24px;margin-bottom:28px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
+.trm-label{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--green);white-space:nowrap;}
+.trm-inputs{display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+.trm-field{display:flex;align-items:center;gap:8px;}
+.trm-field label{font-size:12px;color:var(--gray-1);white-space:nowrap;}
+.trm-input-wrap{background:var(--bg-4);border:1px solid var(--border);border-radius:8px;overflow:hidden;display:flex;align-items:center;transition:border-color .2s;}
+.trm-input-wrap:focus-within{border-color:rgba(0,214,143,.4);}
+.trm-prefix{padding:8px 10px;font-size:12px;font-weight:600;color:var(--green);background:rgba(0,214,143,.05);border-right:1px solid var(--border);}
+.trm-input-wrap input{background:transparent;border:none;outline:none;padding:8px 12px;font-size:13px;font-weight:600;color:var(--white);font-family:'Inter',sans-serif;width:110px;}
+.currency-toggle{display:flex;gap:0;background:var(--bg-4);border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-left:auto;}
+.currency-btn{padding:8px 18px;font-size:12px;font-weight:600;border:none;cursor:pointer;transition:all .2s;font-family:'Inter',sans-serif;}
+.currency-btn.active{background:var(--green);color:var(--bg);}
+.currency-btn:not(.active){background:transparent;color:var(--gray-1);}
+.currency-btn:not(.active):hover{color:var(--white);}
+
+.calc-wrap{background:var(--bg-3);border:1px solid var(--border-lg);border-radius:var(--r-xl);overflow:hidden;}
+.calc-head{padding:28px 36px;background:linear-gradient(90deg,var(--bg-4),var(--bg-3));border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;}
+.calc-head h2{font-size:22px;font-weight:700;margin-bottom:4px;}
+.calc-head p{font-size:13px;color:var(--gray-1);}
+.calc-body{padding:36px;}
+.calc-cols{display:grid;grid-template-columns:1fr 1fr;gap:40px;}
+.calc-col-title{font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--gray-2);margin-bottom:20px;display:flex;align-items:center;gap:8px;}
+.ig{margin-bottom:14px;}
+.ig label{display:block;font-size:12px;font-weight:600;color:var(--gray-1);margin-bottom:6px;}
+.ig label span{font-size:11px;font-weight:400;color:var(--gray-2);}
+.ig-row{display:flex;align-items:center;background:var(--bg-4);border:1px solid var(--border);border-radius:10px;overflow:hidden;transition:border-color .2s;}
+.ig-row:focus-within{border-color:rgba(255,255,255,.3);}
+.ig-pre{padding:10px 12px;font-size:12px;font-weight:600;color:var(--green);background:rgba(0,214,143,.05);border-right:1px solid var(--border);white-space:nowrap;min-width:58px;text-align:center;}
+.ig-row input{flex:1;background:transparent;border:none;outline:none;padding:10px 12px;font-size:13px;font-weight:500;color:var(--white);font-family:'Inter',sans-serif;}
+.ig-row input::placeholder{color:var(--gray-2);}
+.input-block{background:rgba(255,255,255,.02);border:1px solid var(--border);border-radius:12px;padding:16px 18px;margin-bottom:14px;}
+.input-block-title{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gray-2);margin-bottom:12px;display:flex;align-items:center;gap:7px;}
+
+.rc{background:var(--bg-4);border:1px solid var(--border);border-radius:var(--r);padding:14px 16px;margin-bottom:9px;display:flex;justify-content:space-between;align-items:center;}
+.rc.hl{background:linear-gradient(135deg,rgba(0,214,143,.06),var(--bg-4));border-color:rgba(0,214,143,.2);}
+.rc-lbl{font-size:12px;color:var(--gray-1);display:flex;align-items:center;gap:6px;}
+.rc-sub{font-size:10px;color:var(--gray-2);margin-top:2px;}
+.rc-val{font-family:'Inter Tight',sans-serif;font-size:18px;font-weight:700;color:var(--green);text-align:right;}
+.rc-val.gold-v{color:var(--gold-lt);}
+.rc-val.wh{color:var(--white);}
+.rc-period{font-size:10px;color:var(--gray-2);text-align:right;margin-top:1px;}
+.total-box{background:linear-gradient(135deg,rgba(0,214,143,.08),rgba(76,111,255,.04));border:1px solid rgba(0,214,143,.25);border-radius:var(--r-lg);padding:22px 26px;display:flex;justify-content:space-between;align-items:center;margin-top:18px;}
+.total-lbl h4{font-size:16px;font-weight:700;}
+.total-lbl p{font-size:11px;color:var(--gray-1);margin-top:3px;}
+.total-num{font-family:'Inter Tight',sans-serif;font-size:38px;font-weight:800;letter-spacing:-1.5px;color:var(--green);white-space:nowrap;}
+.total-num small{font-size:16px;font-weight:500;color:var(--gray-1);margin-left:4px;}
+.calc-note{font-size:11px;color:var(--gray-2);text-align:center;margin-top:14px;line-height:1.6;}
+
+/* ═══ PLATINUM PLAN ═══ */
+.pt-wrap{background:linear-gradient(135deg,#0b0b12,#0f0f1a);border:1px solid rgba(201,168,76,.25);border-radius:var(--r-xl);padding:52px;position:relative;overflow:hidden;box-shadow:0 0 80px rgba(201,168,76,.06);}
+.pt-wrap::before{content:'';position:absolute;top:-100px;right:-100px;width:400px;height:400px;background:radial-gradient(circle,rgba(201,168,76,.06),transparent 70%);pointer-events:none;}
+.pt-top{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-bottom:44px;}
+.pt-price .amount{font-family:'Inter Tight',sans-serif;font-size:64px;font-weight:800;letter-spacing:-3px;color:var(--gold-lt);line-height:1;}
+.pt-price .period{font-size:18px;color:var(--gray-1);font-weight:400;}
+.pt-price .note{font-size:13px;color:var(--gray-2);margin-top:8px;}
+.tier-table{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin-top:20px;}
+.tier-row{display:flex;justify-content:space-between;padding:11px 14px;border-bottom:1px solid var(--border);font-size:13px;}
+.tier-row:last-child{border-bottom:none;}
+.tier-row.hdr{font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-2);}
+.tier-row .price-tier{font-family:'Inter Tight',sans-serif;font-weight:700;color:var(--gold-lt);font-size:14px;}
+.pt-includes{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:36px;}
+.pt-item{display:flex;align-items:flex-start;gap:10px;}
+.pt-check{width:18px;height:18px;border-radius:50%;flex-shrink:0;margin-top:2px;background:rgba(0,214,143,.12);border:1px solid rgba(0,214,143,.25);display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--green);}
+.pt-item-text h4{font-size:13px;font-weight:600;margin-bottom:2px;}
+.pt-item-text p{font-size:12px;color:var(--gray-2);}
+.cashback-box{background:rgba(201,168,76,.07);border:1px solid rgba(201,168,76,.2);border-radius:var(--r-lg);padding:24px 28px;display:flex;align-items:center;gap:20px;}
+.cb-pct{font-family:'Inter Tight',sans-serif;font-size:52px;font-weight:800;letter-spacing:-2px;color:var(--gold-lt);line-height:1;white-space:nowrap;}
+.cashback-box p{font-size:13px;color:rgba(255,255,255,.75);line-height:1.65;}
+.cashback-box strong{color:var(--white);}
+
+/* ═══ WORLD ELITE SECTION ═══ */
+.we-wrap{background:linear-gradient(135deg,#0d0d14,#111118);border:1px solid rgba(201,168,76,.2);border-radius:var(--r-xl);padding:40px;display:grid;grid-template-columns:1fr 1.5fr;gap:40px;align-items:start;}
+.we-card-stack{position:relative;height:200px;width:260px;margin:0 auto;}
+.wec{position:absolute;width:224px;height:141px;border-radius:13px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;}
+.wec-1{background:linear-gradient(135deg,#111120,#080810);border:1px solid rgba(201,168,76,.45);box-shadow:0 0 30px rgba(201,168,76,.12),0 20px 40px rgba(0,0,0,.8);left:18px;top:0;z-index:3;}
+.wec-2{background:linear-gradient(135deg,#0d0d1a,#050510);border:1px solid rgba(201,168,76,.2);left:9px;top:18px;z-index:2;opacity:.7;}
+.wec-3{background:linear-gradient(135deg,#0a0a16,#030308);border:1px solid rgba(201,168,76,.1);left:0;top:36px;z-index:1;opacity:.4;}
+.wec-top{display:flex;justify-content:space-between;align-items:flex-start;}
+.wec-chip{width:26px;height:19px;background:linear-gradient(135deg,#c9a84c,#e8c96a);border-radius:3px;}
+.wec-lion{font-size:14px;}
+.wec-badge{font-size:6px;font-weight:700;letter-spacing:.14em;color:rgba(201,168,76,.9);text-transform:uppercase;border:1px solid rgba(201,168,76,.3);border-radius:100px;padding:2px 6px;background:rgba(201,168,76,.08);}
+.wec-num{font-family:'Inter',monospace;font-size:8px;color:rgba(255,255,255,.4);letter-spacing:2.5px;margin-bottom:3px;}
+.wec-name{font-size:9px;font-weight:600;color:rgba(255,255,255,.75);}
+.wec-bot{display:flex;justify-content:space-between;align-items:flex-end;}
+.wec-lbl{font-size:5px;letter-spacing:.14em;color:rgba(201,168,76,.6);text-transform:uppercase;}
+.wec-mc{display:flex;}
+.wec-mc-c{width:18px;height:18px;border-radius:50%;}
+.wec-mc-r{background:rgba(235,0,27,.85);}
+.wec-mc-o{background:rgba(247,158,27,.85);margin-left:-6px;}
+.we-count{font-size:13px;font-weight:700;color:var(--gold-lt);margin-top:14px;text-align:center;}
+.we-benefits-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px;}
+.we-benefit{background:rgba(201,168,76,.04);border:1px solid rgba(201,168,76,.12);border-radius:var(--r);padding:16px;}
+.we-benefit .wb-icon{font-size:22px;margin-bottom:8px;}
+.we-benefit h4{font-size:13px;font-weight:700;margin-bottom:4px;color:var(--white);}
+.we-benefit p{font-size:12px;color:var(--gray-1);line-height:1.5;}
+.we-benefit .coverage{font-family:'Inter Tight',sans-serif;font-size:14px;font-weight:700;color:var(--gold-lt);margin-top:5px;}
+
+/* ═══ BRANDS with real logos ═══ */
+.brands-logos-img{width:100%;max-width:1000px;margin:0 auto 32px;display:block;border-radius:var(--r-lg);overflow:hidden;background:var(--bg-3);padding:32px;border:1px solid var(--border);}
+.brands-logos-img img{width:100%;height:auto;opacity:.85;filter:brightness(1.1);}
+.investors{margin-top:32px;padding:24px;background:var(--bg-3);border-radius:var(--r-lg);border:1px solid var(--border);text-align:center;}
+.inv-t{font-size:11px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--gray-2);margin-bottom:16px;}
+.inv-logos{display:flex;gap:24px;justify-content:center;flex-wrap:wrap;align-items:center;}
+.inv-name{font-size:12px;font-weight:600;color:rgba(255,255,255,.25);letter-spacing:.03em;}
+
+footer{background:var(--bg-2);border-top:1px solid var(--border);padding:48px 40px;text-align:center;}
+.ft-logo{font-family:'Inter Tight',sans-serif;font-size:28px;font-weight:800;letter-spacing:-.5px;margin-bottom:12px;}
+footer p{font-size:13px;color:var(--gray-2);margin-bottom:20px;}
+.ft-links{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-bottom:28px;}
+.ft-links a{font-size:13px;color:var(--gray-1);text-decoration:none;display:flex;align-items:center;gap:5px;transition:color .2s;}
+.ft-links a:hover{color:var(--white);}
+.ft-fine{font-size:11px;color:rgba(255,255,255,.12);border-top:1px solid var(--border);padding-top:20px;line-height:1.8;}
+
+.fu{opacity:0;transform:translateY(28px);transition:opacity .55s ease,transform .55s ease;}
+.fu.vis{opacity:1;transform:translateY(0);}
+
+@media(max-width:768px){
+  nav{padding:0 20px;}.nav-links,.nav-cta{display:none;}
+  .s{padding:60px 20px;}.hero{padding:100px 20px 60px;}
+  .cards-showcase{padding:0 20px 60px;}
+  .grid-2,.grid-3,.grid-4,.cmp,.calc-cols,.pt-top,.pt-includes,.we-wrap{grid-template-columns:1fr;}
+  .fc.span2{grid-column:span 1;}
+  .pt-wrap{padding:28px 20px;}
+  footer{padding:36px 20px;}
+  .hero-stats{gap:28px;}
+  .total-box{flex-direction:column;gap:12px;text-align:center;}
+  .we-benefits-grid{grid-template-columns:1fr;}
+  .trm-bar{flex-direction:column;align-items:flex-start;}
+  .currency-toggle{margin-left:0;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    <span style="display:inline-flex;align-items:center;width:32px;height:32px;flex-shrink:0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 349 349" style="width:100%;height:100%;"><circle fill="#020202" cx="174.49" cy="174.49" r="174.49"/><path fill="#c2ab6d" d="m149.3,178.61h50.39l-7.39-55.71c18.18-1.74,36.37-3.47,54.55-5.21-12.32-13.05-24.63-26.09-36.95-39.14l-35.4,29.84-35.4-29.84c-12.32,13.05-24.63,26.09-36.95,39.14,18.18,1.74,36.37,3.47,54.55,5.21l-7.39,55.71Z"/><polygon fill="#c2ab6d" points="136.43 142.93 96.62 123.51 80.35 140.77 136.03 186.86 136.43 142.93"/><path fill="#c2ab6d" d="m168.35,213.73l-29.96-24.91-19.77,19.98c5.12,9.28,12.08,21.87,17.19,31.15,11.46-4.63,21.07-12.55,32.53-17.18v-9.04Z"/><path fill="#c2ab6d" d="m141.52,250.13c1.41,5.24,2.81,10.48,4.22,15.72l7.13,4.58h43.24l7.13-4.58c1.41-5.24,2.81-10.48,4.22-15.72-10.99-2.57-21.98-5.13-32.97-7.7-10.99,2.57-21.98,5.13-32.97,7.7Z"/><polygon fill="#c2ab6d" points="212.95 186.86 268.63 140.77 252.37 123.51 212.56 142.93 212.95 186.86"/><path fill="#c2ab6d" d="m180.63,213.73v9.04c11.46,4.63,20.68,12.55,32.14,17.18,5.12-9.28,12.47-21.87,17.59-31.15l-19.77-19.98-29.96,24.91Z"/></svg></span>
+    <span class="nav-wordmark">Jeeves</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#resumen">Resumen</a></li>
+    <li><a href="#calculadora">Calculadora</a></li>
+    <li><a href="#solucion">Solución</a></li>
+    <li><a href="#expansion">Por Áreas</a></li>
+    <li><a href="#propuesta">Propuesta</a></li>
+    <li><a href="#marcas">Marcas</a></li>
+  </ul>
+  <a href="#propuesta" class="nav-cta">Ver Propuesta</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-glow-2"></div>
+  <div class="pill"><span class="pill-dot"></span>Propuesta Exclusiva · Ísimo × Jeeves · Platinum 2026</div>
+  <h1><span class="gr">Power Over</span><br><span class="gl">Your Money.</span></h1>
+  <p class="hero-sub">La plataforma financiera para equipos que operan sin fronteras. Tarjetas inteligentes, pagos globales y control total en tiempo real.</p>
+
+  <div class="hero-value-prop">
+    <p>Más que capital para operar: Jeeves le devuelve tiempo a las personas. Cada gasto queda trazado desde el origen, la legalización ocurre en segundos y el equipo financiero deja de operar en modo reactivo para enfocarse en lo que verdaderamente importa — <strong>estrategia y crecimiento sostenido.</strong></p>
+  </div>
+
+  <div class="hero-btns">
+    <a href="#propuesta" class="btn-primary">Ver Propuesta Platinum</a>
+    <a href="#calculadora" class="btn-secondary">Calcular ahorro →</a>
+  </div>
+  <div class="hero-stats">
+    <div><div class="hs-num">26</div><div class="hs-lbl">Países</div></div>
+    <div><div class="hs-num">$500M</div><div class="hs-lbl">USD fondeados</div></div>
+    <div><div class="hs-num">37d</div><div class="hs-lbl">Ciclo revolvente</div></div>
+    <div><div class="hs-num">24/7</div><div class="hs-lbl">Soporte humano</div></div>
+  </div>
+</div>
+
+<!-- CARDS SHOWCASE -->
+<div class="cards-showcase">
+  <div class="cards-strip fu">
+
+    <div class="card-wrap">
+      <div class="card-tag-top">World Elite Black · 7 incluidas</div>
+      <div class="crd crd-black">
+        <div class="crd-shine"></div>
+        <div class="crd-top">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div class="crd-chip"></div>
+            <span style="display:inline-flex;align-items:center;width:20px;height:20px;flex-shrink:0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 349 349" style="width:100%;height:100%;"><circle fill="#020202" cx="174.49" cy="174.49" r="174.49"/><path fill="#c2ab6d" d="m149.3,178.61h50.39l-7.39-55.71c18.18-1.74,36.37-3.47,54.55-5.21-12.32-13.05-24.63-26.09-36.95-39.14l-35.4,29.84-35.4-29.84c-12.32,13.05-24.63,26.09-36.95,39.14,18.18,1.74,36.37,3.47,54.55,5.21l-7.39,55.71Z"/><polygon fill="#c2ab6d" points="136.43 142.93 96.62 123.51 80.35 140.77 136.03 186.86 136.43 142.93"/><path fill="#c2ab6d" d="m168.35,213.73l-29.96-24.91-19.77,19.98c5.12,9.28,12.08,21.87,17.19,31.15,11.46-4.63,21.07-12.55,32.53-17.18v-9.04Z"/><path fill="#c2ab6d" d="m141.52,250.13c1.41,5.24,2.81,10.48,4.22,15.72l7.13,4.58h43.24l7.13-4.58c1.41-5.24,2.81-10.48,4.22-15.72-10.99-2.57-21.98-5.13-32.97-7.7-10.99,2.57-21.98,5.13-32.97,7.7Z"/><polygon fill="#c2ab6d" points="212.95 186.86 268.63 140.77 252.37 123.51 212.56 142.93 212.95 186.86"/><path fill="#c2ab6d" d="m180.63,213.73v9.04c11.46,4.63,20.68,12.55,32.14,17.18,5.12-9.28,12.47-21.87,17.59-31.15l-19.77-19.98-29.96,24.91Z"/></svg></span>
+          </div>
+          <span class="crd-badge-we">WORLD ELITE</span>
+        </div>
+        <div class="crd-mid">
+          <div class="crd-num">•••• •••• •••• 2026</div>
+          <div class="crd-name">ÍSIMO CORP · C-SUITE</div>
+        </div>
+        <div class="crd-bot">
+          <div class="crd-lbl crd-lbl-gold">Mastercard Black</div>
+          <div class="mc-duo"><div class="mc-c mc-r"></div><div class="mc-c mc-o"></div></div>
+        </div>
+      </div>
+      <div class="card-caption">Apple Pay & Google Pay incluidos</div>
+    </div>
+
+    <div class="card-wrap">
+      <div class="card-tag-top">Tarjeta Física · 250 sin costo</div>
+      <div class="crd crd-corp">
+        <div class="crd-shine"></div>
+        <div class="crd-top">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div class="crd-chip" style="background:linear-gradient(135deg,#555,#888)"></div>
+            <span style="display:inline-flex;align-items:center;width:20px;height:20px;flex-shrink:0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 349 349" style="width:100%;height:100%;"><circle fill="#020202" cx="174.49" cy="174.49" r="174.49"/><path fill="#c2ab6d" d="m149.3,178.61h50.39l-7.39-55.71c18.18-1.74,36.37-3.47,54.55-5.21-12.32-13.05-24.63-26.09-36.95-39.14l-35.4,29.84-35.4-29.84c-12.32,13.05-24.63,26.09-36.95,39.14,18.18,1.74,36.37,3.47,54.55,5.21l-7.39,55.71Z"/><polygon fill="#c2ab6d" points="136.43 142.93 96.62 123.51 80.35 140.77 136.03 186.86 136.43 142.93"/><path fill="#c2ab6d" d="m168.35,213.73l-29.96-24.91-19.77,19.98c5.12,9.28,12.08,21.87,17.19,31.15,11.46-4.63,21.07-12.55,32.53-17.18v-9.04Z"/><path fill="#c2ab6d" d="m141.52,250.13c1.41,5.24,2.81,10.48,4.22,15.72l7.13,4.58h43.24l7.13-4.58c1.41-5.24,2.81-10.48,4.22-15.72-10.99-2.57-21.98-5.13-32.97-7.7-10.99,2.57-21.98,5.13-32.97,7.7Z"/><polygon fill="#c2ab6d" points="212.95 186.86 268.63 140.77 252.37 123.51 212.56 142.93 212.95 186.86"/><path fill="#c2ab6d" d="m180.63,213.73v9.04c11.46,4.63,20.68,12.55,32.14,17.18,5.12-9.28,12.47-21.87,17.59-31.15l-19.77-19.98-29.96,24.91Z"/></svg></span>
+          </div>
+          <span class="crd-badge-corp">CORPORATE</span>
+        </div>
+        <div class="crd-mid">
+          <div class="crd-num">•••• •••• •••• 2026</div>
+          <div class="crd-name">ÍSIMO · EMPLEADO</div>
+        </div>
+        <div class="crd-bot">
+          <div class="crd-lbl crd-lbl-std">Mastercard Business</div>
+          <div class="mc-duo"><div class="mc-c mc-r"></div><div class="mc-c mc-o"></div></div>
+        </div>
+      </div>
+      <div class="card-caption">Apple Pay & Google Pay incluidos</div>
+    </div>
+
+    <div class="card-wrap">
+      <div class="card-tag-top">Tarjeta Virtual · Ilimitadas $0</div>
+      <div class="crd crd-virtual">
+        <div class="crd-shine"></div>
+        <div class="crd-top">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="display:inline-flex;align-items:center;width:20px;height:20px;flex-shrink:0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 349 349" style="width:100%;height:100%;"><circle fill="#020202" cx="174.49" cy="174.49" r="174.49"/><path fill="#c2ab6d" d="m149.3,178.61h50.39l-7.39-55.71c18.18-1.74,36.37-3.47,54.55-5.21-12.32-13.05-24.63-26.09-36.95-39.14l-35.4,29.84-35.4-29.84c-12.32,13.05-24.63,26.09-36.95,39.14,18.18,1.74,36.37,3.47,54.55,5.21l-7.39,55.71Z"/><polygon fill="#c2ab6d" points="136.43 142.93 96.62 123.51 80.35 140.77 136.03 186.86 136.43 142.93"/><path fill="#c2ab6d" d="m168.35,213.73l-29.96-24.91-19.77,19.98c5.12,9.28,12.08,21.87,17.19,31.15,11.46-4.63,21.07-12.55,32.53-17.18v-9.04Z"/><path fill="#c2ab6d" d="m141.52,250.13c1.41,5.24,2.81,10.48,4.22,15.72l7.13,4.58h43.24l7.13-4.58c1.41-5.24,2.81-10.48,4.22-15.72-10.99-2.57-21.98-5.13-32.97-7.7-10.99,2.57-21.98,5.13-32.97,7.7Z"/><polygon fill="#c2ab6d" points="212.95 186.86 268.63 140.77 252.37 123.51 212.56 142.93 212.95 186.86"/><path fill="#c2ab6d" d="m180.63,213.73v9.04c11.46,4.63,20.68,12.55,32.14,17.18,5.12-9.28,12.47-21.87,17.59-31.15l-19.77-19.98-29.96,24.91Z"/></svg></span>
+          </div>
+          <span class="crd-badge-virt">VIRTUAL · UNLIMITED</span>
+        </div>
+        <div class="crd-mid">
+          <div class="crd-num">•••• •••• •••• ····</div>
+          <div class="crd-name">ÍSIMO · PROYECTO</div>
+        </div>
+        <div class="crd-bot">
+          <div class="crd-lbl crd-lbl-std">Ilimitadas · Costo $0</div>
+          <div class="mc-duo"><div class="mc-c mc-r"></div><div class="mc-c mc-o"></div></div>
+        </div>
+      </div>
+      <div class="card-caption">Virtuales ilimitadas · Por proyecto, fecha o monto</div>
+    </div>
+
+  </div>
+</div>
+
+<hr class="div">
+
+<!-- 01. RESUMEN EJECUTIVO -->
+<section id="resumen">
+<div class="s fu">
+  <div class="s-label">01 — Resumen Ejecutivo</div>
+  <h2 class="s-h">¿Qué es <span class="accent">Jeeves</span>?</h2>
+  <p class="s-p">El sistema operativo financiero para equipos modernos. Línea de crédito, tarjetas inteligentes y gestión de gastos en tiempo real — sin reemplazar lo que ya funciona.</p>
+  <div class="grid-2">
+    <div class="fc span2" style="display:grid;grid-template-columns:1fr 1.2fr;gap:36px;align-items:center;background:linear-gradient(135deg,var(--bg-4),var(--bg-3));">
+      <div>
+        <div class="fc-icon" style="padding:6px;"><span style="display:inline-flex;align-items:center;width:32px;height:32px;flex-shrink:0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 349 349" style="width:100%;height:100%;"><circle fill="#020202" cx="174.49" cy="174.49" r="174.49"/><path fill="#c2ab6d" d="m149.3,178.61h50.39l-7.39-55.71c18.18-1.74,36.37-3.47,54.55-5.21-12.32-13.05-24.63-26.09-36.95-39.14l-35.4,29.84-35.4-29.84c-12.32,13.05-24.63,26.09-36.95,39.14,18.18,1.74,36.37,3.47,54.55,5.21l-7.39,55.71Z"/><polygon fill="#c2ab6d" points="136.43 142.93 96.62 123.51 80.35 140.77 136.03 186.86 136.43 142.93"/><path fill="#c2ab6d" d="m168.35,213.73l-29.96-24.91-19.77,19.98c5.12,9.28,12.08,21.87,17.19,31.15,11.46-4.63,21.07-12.55,32.53-17.18v-9.04Z"/><path fill="#c2ab6d" d="m141.52,250.13c1.41,5.24,2.81,10.48,4.22,15.72l7.13,4.58h43.24l7.13-4.58c1.41-5.24,2.81-10.48,4.22-15.72-10.99-2.57-21.98-5.13-32.97-7.7-10.99,2.57-21.98,5.13-32.97,7.7Z"/><polygon fill="#c2ab6d" points="212.95 186.86 268.63 140.77 252.37 123.51 212.56 142.93 212.95 186.86"/><path fill="#c2ab6d" d="m180.63,213.73v9.04c11.46,4.63,20.68,12.55,32.14,17.18,5.12-9.28,12.47-21.87,17.59-31.15l-19.77-19.98-29.96,24.91Z"/></svg></span></div>
+        <h3 style="font-size:22px;font-family:'Inter Tight';font-weight:800;letter-spacing:-.5px;margin-bottom:10px">La plataforma financiera para empresas que crecen</h3>
+        <p>En Colombia somos regulados por la SIC — no la Superfinanciera. El crédito que usas <strong style="color:var(--white)">no aparece en centrales de riesgo</strong> ni afecta tu capacidad de endeudamiento bancario.</p>
+      </div>
+      <div class="grid-3" style="gap:12px;">
+        <div style="text-align:center;padding:16px;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:12px;"><div class="big-num" style="font-size:30px">$500M</div><div style="font-size:11px;color:var(--gray-2);margin-top:4px">a16z · YC · Tencent</div></div>
+        <div style="text-align:center;padding:16px;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:12px;"><div class="big-num" style="font-size:30px">26</div><div style="font-size:11px;color:var(--gray-2);margin-top:4px">Países activos</div></div>
+        <div style="text-align:center;padding:16px;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:12px;"><div class="big-num" style="font-size:30px">0%</div><div style="font-size:11px;color:var(--gray-2);margin-top:4px">Impacto cupo bancario</div></div>
+      </div>
+    </div>
+    <div class="fc"><div class="fc-icon">💳</div><h3>Tarjetas corporativas ilimitadas</h3><p>Físicas, virtuales o World Elite Black para directivos. Límites, fechas y categorías por tarjeta. Control total en segundos.</p><p style="margin-top:10px;font-size:12px;color:var(--green);font-weight:600;">Sin cuotas · Sin intereses · 1% Cashback durante 6 meses</p></div>
+    <div class="fc"><div class="fc-icon">⚡</div><h3>Línea de crédito revolvente a 37 días</h3><p>30 días de ciclo + 7 de gracia. Solo pagas por los días que usas. Sin garantías reales. Aprobación en 5–10 días hábiles.</p></div>
+    <div class="fc"><div class="fc-icon">🌎</div><h3>Pagos internacionales</h3><p>Proveedores en 150+ países en minutos. FX competitivo desde 0.8%. Sin comisiones SWIFT. Ideal para la operación multi-país de Ísimo.</p></div>
+    <div class="fc green-tint"><div class="fc-icon">🤖</div><h3>Inteligencia Artificial integrada</h3><p>WhatsApp IA para legalizar con una foto. Políticas de viaje automáticas. Codificación GL sin digitación manual. Conciliación en tiempo real.</p></div>
+  </div>
+</div>
+</section>
+
+<hr class="div">
+
+<!-- 02. CALCULADORA -->
+<div id="calculadora" style="background:var(--bg-2);">
+<div class="s fu">
+  <div class="s-label">02 — Calculadora de Ahorro</div>
+  <h2 class="s-h">¿Cuánto ahorras <span class="accent">con Jeeves</span>?</h2>
+  <p class="s-p">Ingresa el gasto mensual real de Ísimo. Cambia entre USD y COP, y ajusta la TRM según el día.</p>
+
+  <!-- TRM BAR -->
+  <div class="trm-bar">
+    <span class="trm-label">⚙ Configurar</span>
+    <div class="trm-inputs">
+      <div class="trm-field">
+        <label>TRM (COP por USD)</label>
+        <div class="trm-input-wrap">
+          <div class="trm-prefix">$</div>
+          <input type="number" id="trm" value="4200" oninput="calc()" style="width:100px;">
+        </div>
+      </div>
+    </div>
+    <div class="currency-toggle">
+      <button class="currency-btn active" id="btn-usd" onclick="setCurrency('USD')">USD</button>
+      <button class="currency-btn" id="btn-cop" onclick="setCurrency('COP')">COP</button>
+    </div>
+  </div>
+
+  <div class="calc-wrap">
+    <div class="calc-head">
+      <div><h2>Calculadora personalizada para Ísimo</h2><p>Resultados en tiempo real · Tasas reales de banca colombiana</p></div>
+      <span class="tag tag-green">● En vivo</span>
+    </div>
+    <div class="calc-body">
+      <div class="calc-cols">
+        <!-- INPUTS -->
+        <div>
+          <div class="calc-col-title">📥 Gasto mensual</div>
+
+          <div class="input-block">
+            <div class="input-block-title">💳 Gastos en tarjeta <span id="lbl-tarjeta-usd">(USD/mes)</span></div>
+            <div class="ig"><label>Ejecutivos, C-Level y Representación <span></span></label><div class="ig-row"><div class="ig-pre" id="pre-exec">USD</div><input type="number" id="i-exec" value="7000" placeholder="7000" oninput="calc()"></div></div>
+            <div class="ig"><label>Tiquetes aéreos <span></span></label><div class="ig-row"><div class="ig-pre" id="pre-tiq">USD</div><input type="number" id="i-tiq" value="6500" placeholder="6500" oninput="calc()"></div></div>
+            <div class="ig"><label>Viáticos y hospedaje <span></span></label><div class="ig-row"><div class="ig-pre" id="pre-viat">USD</div><input type="number" id="i-viat" value="5800" placeholder="5800" oninput="calc()"></div></div>
+            <div class="ig"><label>Licencias y Software <span></span></label><div class="ig-row"><div class="ig-pre" id="pre-soft">USD</div><input type="number" id="i-soft" value="2000" placeholder="2000" oninput="calc()"></div></div>
+            <div class="ig" style="margin-bottom:0"><label>Pagos Online y otros <span></span></label><div class="ig-row"><div class="ig-pre" id="pre-online">USD</div><input type="number" id="i-online" value="1200" placeholder="1200" oninput="calc()"></div></div>
+          </div>
+
+          <div class="input-block">
+            <div class="input-block-title">🏧 Retiros en cajero <span id="lbl-cajero-usd">(USD/mes)</span></div>
+            <div class="ig" style="margin-bottom:0"><label>Cajas menores y efectivo <span>· Banco cobra 2–3%</span></label><div class="ig-row"><div class="ig-pre" id="pre-cajero">USD</div><input type="number" id="i-cajero" value="800" placeholder="800" oninput="calc()"></div></div>
+          </div>
+
+          <div class="input-block">
+            <div class="input-block-title">🎁 Bonificaciones <span id="lbl-bonos-usd">(USD/mes)</span></div>
+            <div class="ig" style="margin-bottom:0"><label>Bonos a empleados <span>· Hoy salen por nómina con retenciones</span></label><div class="ig-row"><div class="ig-pre" id="pre-bonos">USD</div><input type="number" id="i-bonos" value="3000" placeholder="3000" oninput="calc()"></div></div>
+          </div>
+        </div>
+
+        <!-- RESULTS -->
+        <div>
+          <div class="calc-col-title">📤 Ahorro estimado con Jeeves</div>
+          <div class="rc"><div><div class="rc-lbl">💰 Total gasto mensual en tarjeta</div><div class="rc-sub">Suma todos los rubros de tarjeta</div></div><div><div class="rc-val wh" id="r-total-tarjeta">$0</div><div class="rc-period">al mes</div></div></div>
+          <div class="rc hl"><div><div class="rc-lbl">🎯 Cashback 1% — primeros 6 meses</div><div class="rc-sub">Sobre el 100% del gasto · Sin tope</div></div><div><div class="rc-val gold-v" id="r-cashback">$0</div><div class="rc-period">en 6 meses</div></div></div>
+          <div class="rc hl"><div><div class="rc-lbl">🏧 Ahorro comisiones cajero</div><div class="rc-sub">Banco 2.5% promedio · Jeeves: $0</div></div><div><div class="rc-val" id="r-cajero">$0</div><div class="rc-period">al año</div></div></div>
+          <div class="rc"><div><div class="rc-lbl">👤 Ahorro empleado (sin retención ~19%)</div><div class="rc-sub">Bono vía tarjeta vs. nómina</div></div><div><div class="rc-val" id="r-bono-emp">$0</div><div class="rc-period">al año</div></div></div>
+          <div class="rc"><div><div class="rc-lbl">🏢 Ahorro empresa en GMF (4×1000)</div><div class="rc-sub">Bonos en tarjeta no pasan por cuenta corriente</div></div><div><div class="rc-val" id="r-gmf">$0</div><div class="rc-period">al año</div></div></div>
+          <div class="rc"><div><div class="rc-lbl">⏱ Horas-hombre liberadas</div><div class="rc-sub">−65% en legalización y conciliación</div></div><div><div class="rc-val wh" id="r-horas">0 h</div><div class="rc-period">al mes</div></div></div>
+          <div class="total-box">
+            <div class="total-lbl"><h4>Ahorro total estimado</h4><p>Primer año · Todos los rubros</p></div>
+            <div class="total-num" id="r-total">$0 <small id="r-currency">USD</small></div>
+          </div>
+        </div>
+      </div>
+      <p class="calc-note">* Retención estimada Colombia 19% sobre bonos extra-salariales. GMF = 0.4% (4×1000) sobre débitos en cuenta corriente. Comisión cajero promedio banca colombiana: 2.5%. Horas estimadas para equipo de 5 personas de finanzas. TRM configurable arriba.</p>
+    </div>
+  </div>
+</div>
+</div>
+
+<hr class="div">
+
+<!-- 03. SOLUCIÓN -->
+<div id="solucion">
+<div class="s fu">
+  <div class="s-label">03 — Diagnóstico</div>
+  <h2 class="s-h">El retroceso <span class="accent">termina aquí</span></h2>
+  <p class="s-p">Ser el jugador de <em>hard discount</em> con mayor crecimiento en Colombia, operar <strong style="color:var(--white)">315 tiendas</strong> y abrir <strong style="color:var(--white)">1 tienda cada 3 días</strong> requiere una comunicación transparente y control financiero en todas las áreas.</p>
+  <div class="cmp">
+    <div class="cmp-col before">
+      <div style="margin-bottom:20px"><span class="tag tag-red">⚠ Hoy</span></div>
+      <h3>La operación actual</h3>
+      <div class="cmp-items">
+        <div class="cmp-item"><span class="ic">😓</span><span>Anticipos manuales en efectivo sin trazabilidad ni control por director</span></div>
+        <div class="cmp-item"><span class="ic">🗂</span><span>Legalización de facturas en Excel días después del gasto — información incompleta o perdida</span></div>
+        <div class="cmp-item"><span class="ic">💸</span><span>Transferencias a cuentas personales de los empleados, afectando sus declaraciones de renta por cada gasto corporativo reintegrado</span></div>
+        <div class="cmp-item"><span class="ic">✈️</span><span>Tiquetes y hoteles en una sola tarjeta sin asignación por país ni centro de costos</span></div>
+        <div class="cmp-item"><span class="ic">🏦</span><span>Tarjetas bancarias con comisiones por retiro, límites fijos y visibilidad cero en tiempo real</span></div>
+        <div class="cmp-item"><span class="ic">🏪</span><span>315 tiendas, y las que se vienen — sin una operación transparente frente al gasto por tienda, zona o región</span></div>
+        <div class="cmp-item"><span class="ic">📋</span><span>Sin políticas de viaje automatizadas — aprobación manual de cada gasto</span></div>
+        <div class="cmp-item"><span class="ic">💸</span><span>Bonificaciones en nómina con retenciones que reducen lo que recibe el empleado</span></div>
+      </div>
+    </div>
+    <div class="cmp-col after">
+      <div style="margin-bottom:20px"><span class="tag tag-green">✓ Con Jeeves — La transformación</span></div>
+      <h3>Así opera Ísimo con Jeeves</h3>
+      <div class="cmp-items">
+        <div class="cmp-item"><span class="ic">💳</span><span>Tarjetas emitidas en segundos para gerentes, ejecutivos, viajeros y cajas menores por tienda, administrador, zona o región — sin llamar al banco</span></div>
+        <div class="cmp-item"><span class="ic">🏪</span><span>Tiendas Ísimo tendrá control sobre cada tarjeta: su cupo, límite de gastos, fechas de usabilidad e industrias y comercios en los que se puede gastar — todo en tiempo real</span></div>
+        <div class="cmp-item"><span class="ic">📸</span><span>El colaborador toma foto de la factura en WhatsApp → el agente de IA la vincula automáticamente a la transacción correcta. Legalización instantánea, sin Excel</span></div>
+        <div class="cmp-item"><span class="ic">🏧</span><span>Cajas menores regionales con tarjeta Jeeves: retiros en cualquier cajero a nivel nacional sin costo adicional. Adiós al banco específico y al efectivo sin control</span></div>
+        <div class="cmp-item"><span class="ic">📊</span><span>Integración directa con Siesa: códigos GL y centros de costos precargados. El contador exporta y concilia en segundos, no en días</span></div>
+        <div class="cmp-item"><span class="ic">⚙️</span><span>Centros de costos por tienda, región o departamento: visibilidad consolidada de cuánto gastó cada área en tiempo real — sin reportes manuales al cierre</span></div>
+        <div class="cmp-item"><span class="ic">🎁</span><span>Bonificaciones a los mejores empleados vía tarjeta Jeeves: sin retención en la fuente, sin carga tributaria para el colaborador, sin carga prestacional para la empresa</span></div>
+        <div class="cmp-item"><span class="ic">🔐</span><span>Carolina bloquea, edita o elimina cualquier tarjeta en tiempo real desde la plataforma. El empleado sale de la compañía → tarjeta eliminada en segundos</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="ai-banner fu">
+    <div class="ai-em">🤖</div>
+    <div>
+      <h3>Políticas de viaje con IA — Control total del gasto corporativo</h3>
+      <p>Crea políticas diferenciadas por usuario, perfil o tarjeta. Cada política define límites por categoría, genera alertas automáticas y bloquea comercios no autorizados en tiempo real — sin intervención manual del equipo financiero.</p>
+      <div class="chips">
+        <span class="chip">Políticas por perfil de usuario</span>
+        <span class="chip">Alertas automáticas fuera de política</span>
+        <span class="chip">Bloqueo MCC por categoría</span>
+        <span class="chip">Legalización WhatsApp IA</span>
+        <span class="chip">Codificación GL automática</span>
+        <span class="chip">Exportación ERP 1 clic</span>
+        <span class="chip">Retiros cajero sin costo</span>
+        <span class="chip">Dashboard tiempo real</span>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<hr class="div">
+
+<!-- 04. WORLD ELITE -->
+<div style="background:var(--bg-2);">
+<div class="s fu">
+  <div class="s-label">04 — Tarjetas Premium</div>
+  <h2 class="s-h">World Elite <span class="accent">Mastercard Black</span></h2>
+  <p class="s-p">7 tarjetas incluidas en el Plan Platinum. Los beneficios más exclusivos que Mastercard ofrece a nivel global para los directivos de Ísimo.</p>
+  <div class="we-wrap">
+    <div>
+      <div class="we-card-stack">
+        <div class="wec wec-3"><div class="wec-top"><div class="wec-chip"></div><span style="display:inline-flex;align-items:center;width:18px;height:18px;flex-shrink:0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 349 349" style="width:100%;height:100%;"><circle fill="#020202" cx="174.49" cy="174.49" r="174.49"/><path fill="#c2ab6d" d="m149.3,178.61h50.39l-7.39-55.71c18.18-1.74,36.37-3.47,54.55-5.21-12.32-13.05-24.63-26.09-36.95-39.14l-35.4,29.84-35.4-29.84c-12.32,13.05-24.63,26.09-36.95,39.14,18.18,1.74,36.37,3.47,54.55,5.21l-7.39,55.71Z"/><polygon fill="#c2ab6d" points="136.43 142.93 96.62 123.51 80.35 140.77 136.03 186.86 136.43 142.93"/><path fill="#c2ab6d" d="m168.35,213.73l-29.96-24.91-19.77,19.98c5.12,9.28,12.08,21.87,17.19,31.15,11.46-4.63,21.07-12.55,32.53-17.18v-9.04Z"/><path fill="#c2ab6d" d="m141.52,250.13c1.41,5.24,2.81,10.48,4.22,15.72l7.13,4.58h43.24l7.13-4.58c1.41-5.24,2.81-10.48,4.22-15.72-10.99-2.57-21.98-5.13-32.97-7.7-10.99,2.57-21.98,5.13-32.97,7.7Z"/><polygon fill="#c2ab6d" points="212.95 186.86 268.63 140.77 252.37 123.51 212.56 142.93 212.95 186.86"/><path fill="#c2ab6d" d="m180.63,213.73v9.04c11.46,4.63,20.68,12.55,32.14,17.18,5.12-9.28,12.47-21.87,17.59-31.15l-19.77-19.98-29.96,24.91Z"/></svg></span><span class="wec-badge">WORLD ELITE</span></div><div><div class="wec-num">•••• •••• •••• 2026</div><div class="wec-name">DIRECTOR 3</div></div><div class="wec-bot"><div class="wec-lbl">Mastercard Black</div><div class="wec-mc"><div class="wec-mc-c wec-mc-r"></div><div class="wec-mc-c wec-mc-o"></div></div></div></div>
+        <div class="wec wec-2"><div class="wec-top"><div class="wec-chip"></div><span style="display:inline-flex;align-items:center;width:18px;height:18px;flex-shrink:0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 349 349" style="width:100%;height:100%;"><circle fill="#020202" cx="174.49" cy="174.49" r="174.49"/><path fill="#c2ab6d" d="m149.3,178.61h50.39l-7.39-55.71c18.18-1.74,36.37-3.47,54.55-5.21-12.32-13.05-24.63-26.09-36.95-39.14l-35.4,29.84-35.4-29.84c-12.32,13.05-24.63,26.09-36.95,39.14,18.18,1.74,36.37,3.47,54.55,5.21l-7.39,55.71Z"/><polygon fill="#c2ab6d" points="136.43 142.93 96.62 123.51 80.35 140.77 136.03 186.86 136.43 142.93"/><path fill="#c2ab6d" d="m168.35,213.73l-29.96-24.91-19.77,19.98c5.12,9.28,12.08,21.87,17.19,31.15,11.46-4.63,21.07-12.55,32.53-17.18v-9.04Z"/><path fill="#c2ab6d" d="m141.52,250.13c1.41,5.24,2.81,10.48,4.22,15.72l7.13,4.58h43.24l7.13-4.58c1.41-5.24,2.81-10.48,4.22-15.72-10.99-2.57-21.98-5.13-32.97-7.7-10.99,2.57-21.98,5.13-32.97,7.7Z"/><polygon fill="#c2ab6d" points="212.95 186.86 268.63 140.77 252.37 123.51 212.56 142.93 212.95 186.86"/><path fill="#c2ab6d" d="m180.63,213.73v9.04c11.46,4.63,20.68,12.55,32.14,17.18,5.12-9.28,12.47-21.87,17.59-31.15l-19.77-19.98-29.96,24.91Z"/></svg></span><span class="wec-badge">WORLD ELITE</span></div><div><div class="wec-num">•••• •••• •••• 2026</div><div class="wec-name">DIRECTOR 2</div></div><div class="wec-bot"><div class="wec-lbl">Mastercard Black</div><div class="wec-mc"><div class="wec-mc-c wec-mc-r"></div><div class="wec-mc-c wec-mc-o"></div></div></div></div>
+        <div class="wec wec-1"><div class="wec-top"><div class="wec-chip"></div><span style="display:inline-flex;align-items:center;width:18px;height:18px;flex-shrink:0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 349 349" style="width:100%;height:100%;"><circle fill="#020202" cx="174.49" cy="174.49" r="174.49"/><path fill="#c2ab6d" d="m149.3,178.61h50.39l-7.39-55.71c18.18-1.74,36.37-3.47,54.55-5.21-12.32-13.05-24.63-26.09-36.95-39.14l-35.4,29.84-35.4-29.84c-12.32,13.05-24.63,26.09-36.95,39.14,18.18,1.74,36.37,3.47,54.55,5.21l-7.39,55.71Z"/><polygon fill="#c2ab6d" points="136.43 142.93 96.62 123.51 80.35 140.77 136.03 186.86 136.43 142.93"/><path fill="#c2ab6d" d="m168.35,213.73l-29.96-24.91-19.77,19.98c5.12,9.28,12.08,21.87,17.19,31.15,11.46-4.63,21.07-12.55,32.53-17.18v-9.04Z"/><path fill="#c2ab6d" d="m141.52,250.13c1.41,5.24,2.81,10.48,4.22,15.72l7.13,4.58h43.24l7.13-4.58c1.41-5.24,2.81-10.48,4.22-15.72-10.99-2.57-21.98-5.13-32.97-7.7-10.99,2.57-21.98,5.13-32.97,7.7Z"/><polygon fill="#c2ab6d" points="212.95 186.86 268.63 140.77 252.37 123.51 212.56 142.93 212.95 186.86"/><path fill="#c2ab6d" d="m180.63,213.73v9.04c11.46,4.63,20.68,12.55,32.14,17.18,5.12-9.28,12.47-21.87,17.59-31.15l-19.77-19.98-29.96,24.91Z"/></svg></span><span class="wec-badge">WORLD ELITE</span></div><div><div class="wec-num">•••• •••• •••• 2026</div><div class="wec-name">ÍSIMO · C-LEVEL</div></div><div class="wec-bot"><div class="wec-lbl">Mastercard Black</div><div class="wec-mc"><div class="wec-mc-c wec-mc-r"></div><div class="wec-mc-c wec-mc-o"></div></div></div></div>
+      </div>
+      <div class="we-count" style="display:flex;align-items:center;justify-content:center;gap:8px;"><span style="display:inline-flex;align-items:center;width:20px;height:20px;flex-shrink:0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 349 349" style="width:100%;height:100%;"><circle fill="#020202" cx="174.49" cy="174.49" r="174.49"/><path fill="#c2ab6d" d="m149.3,178.61h50.39l-7.39-55.71c18.18-1.74,36.37-3.47,54.55-5.21-12.32-13.05-24.63-26.09-36.95-39.14l-35.4,29.84-35.4-29.84c-12.32,13.05-24.63,26.09-36.95,39.14,18.18,1.74,36.37,3.47,54.55,5.21l-7.39,55.71Z"/><polygon fill="#c2ab6d" points="136.43 142.93 96.62 123.51 80.35 140.77 136.03 186.86 136.43 142.93"/><path fill="#c2ab6d" d="m168.35,213.73l-29.96-24.91-19.77,19.98c5.12,9.28,12.08,21.87,17.19,31.15,11.46-4.63,21.07-12.55,32.53-17.18v-9.04Z"/><path fill="#c2ab6d" d="m141.52,250.13c1.41,5.24,2.81,10.48,4.22,15.72l7.13,4.58h43.24l7.13-4.58c1.41-5.24,2.81-10.48,4.22-15.72-10.99-2.57-21.98-5.13-32.97-7.7-10.99,2.57-21.98,5.13-32.97,7.7Z"/><polygon fill="#c2ab6d" points="212.95 186.86 268.63 140.77 252.37 123.51 212.56 142.93 212.95 186.86"/><path fill="#c2ab6d" d="m180.63,213.73v9.04c11.46,4.63,20.68,12.55,32.14,17.18,5.12-9.28,12.47-21.87,17.59-31.15l-19.77-19.98-29.96,24.91Z"/></svg></span><span>7 tarjetas incluidas en Plan Platinum</span></div>
+      <div style="margin-top:16px;padding:14px;background:rgba(201,168,76,.05);border:1px solid rgba(201,168,76,.15);border-radius:var(--r);text-align:center;">
+        <p style="font-size:12px;color:var(--gray-1);line-height:1.5;">Apple Pay & Google Pay habilitados · Sin costo de emisión ni envío · Ciclo 37 días sin interés</p>
+      </div>
+    </div>
+    <div>
+      <span class="tag tag-gold" style="margin-bottom:20px;display:inline-flex;">★ Mastercard Black · World Elite · MAB</span>
+      <h3 style="font-family:'Inter Tight';font-size:22px;font-weight:800;margin-bottom:12px;letter-spacing:-.5px;">Los 6 beneficios que más importan para un directivo global</h3>
+      <p style="font-size:13px;color:var(--gray-1);line-height:1.65;margin-bottom:20px;">Cada una de las 7 tarjetas World Elite incluidas en Platinum viene con cobertura completa — documentada en el Mastercard Summary of Benefits MAB (LAC, Effective April 2023).</p>
+      <div class="we-benefits-grid">
+        <div class="we-benefit">
+          <div class="wb-icon">✈️</div>
+          <h4>Airport Lounges · 1,000+</h4>
+          <p>Acceso a más de 1,000 salas VIP en 120 países presentando solo la tarjeta. Sin importar aerolínea ni clase de tiquete.</p>
+          <div class="coverage">Incluido · Sin restricciones</div>
+        </div>
+        <div class="we-benefit">
+          <div class="wb-icon">🏥</div>
+          <h4>MasterAssist Black · Gastos médicos</h4>
+          <p>Cobertura médica internacional de hasta USD $150,000. Evacuación de emergencia, repatriación y convalescencia incluidas. Certificado Schengen disponible.</p>
+          <div class="coverage">Hasta USD $150,000</div>
+        </div>
+        <div class="we-benefit">
+          <div class="wb-icon">🚗</div>
+          <h4>MasterRental™ · Autos de alquiler</h4>
+          <p>Cobertura por daños a vehículos rentados (colisión, robo, vandalismo, fuego) en cualquier país. Hasta 60 días consecutivos.</p>
+          <div class="coverage">Hasta USD $75,000 · 60 días</div>
+        </div>
+        <div class="we-benefit">
+          <div class="wb-icon">🧳</div>
+          <h4>Luggage Protection · Equipaje</h4>
+          <p>Cobertura si el equipaje se pierde o se retrasa más de 4 horas. Reembolso de esenciales mientras se localiza el equipaje.</p>
+          <div class="coverage">Pérdida: USD $3,000 · Retraso: USD $600</div>
+        </div>
+        <div class="we-benefit">
+          <div class="wb-icon">🛎</div>
+          <h4>Concierge Services · 24/7</h4>
+          <p>Asistencia personal para reservas de restaurantes, hoteles, entretenimiento, viajes, servicios ejecutivos y búsqueda de ítems especiales. Disponible en cualquier país.</p>
+          <div class="coverage">Incluido · Todos los días</div>
+        </div>
+        <div class="we-benefit">
+          <div class="wb-icon">✈️</div>
+          <h4>Trip Inconvenience · Cancelaciones</h4>
+          <p>Cobertura si el viaje es retrasado (+4h) o cancelado por causa de muerte, lesión o enfermedad grave. En exceso a la responsabilidad de la aerolínea.</p>
+          <div class="coverage">Cancelación: USD $3,000 · Retraso: USD $200</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<hr class="div">
+
+
+<hr class="div">
+
+<!-- 05. EXPANSIÓN POR ÁREAS -->
+<section id="expansion">
+<div class="s fu">
+  <div class="s-label">05 — Expansión por Áreas</div>
+  <h2 class="s-h">Jeeves en toda <span class="accent">la organización</span></h2>
+  <p class="s-p">Hoy iniciamos con tarjetas y reembolsos. Esto es lo que se puede activar por área según las necesidades de Tiendas Ísimo:</p>
+
+  <div style="display:flex;flex-direction:column;gap:16px;">
+
+    <!-- CONTABILIDAD -->
+    <div style="background:var(--bg-3);border:1px solid var(--border);border-radius:var(--r-xl);padding:28px 32px;display:grid;grid-template-columns:2fr 2fr 1.2fr;gap:24px;align-items:start;transition:border-color .25s;" onmouseover="this.style.borderColor='rgba(0,214,143,.25)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.08)'">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+          <div style="width:36px;height:36px;border-radius:8px;background:rgba(0,214,143,.08);border:1px solid rgba(0,214,143,.2);display:flex;align-items:center;justify-content:center;font-size:18px;">📊</div>
+          <div>
+            <div style="font-size:14px;font-weight:700;color:var(--white);">Contabilidad</div>
+            <div style="font-size:11px;color:var(--gray-2);">Área financiera · Diana</div>
+          </div>
+        </div>
+        <div style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin-bottom:8px;opacity:.7;">Situación actual</div>
+        <p style="font-size:13px;color:var(--gray-1);line-height:1.6;">Conciliación manual banco a banco. Archivos planos sin visibilidad real del gasto. El equipo dedica horas al cierre mensual cruzando extractos y transacciones de tarjetas sin automatización.</p>
+      </div>
+      <div>
+        <div style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--green);margin-bottom:8px;">Solución Jeeves</div>
+        <p style="font-size:13px;color:var(--gray-1);line-height:1.6;">Dashboard en tiempo real. Exportación automática a Siesa con códigos GL y centros de costo precargados. Flujos de aprobación configurables. El contador exporta y concilia en segundos, no en días.</p>
+      </div>
+      <div style="background:rgba(0,214,143,.05);border:1px solid rgba(0,214,143,.12);border-radius:var(--r);padding:14px;text-align:center;">
+        <div style="font-family:'Inter Tight',sans-serif;font-size:28px;font-weight:800;color:var(--green);letter-spacing:-1px;">40–65%</div>
+        <div style="font-size:11px;color:var(--gray-1);margin-top:4px;line-height:1.4;">Reducción carga operativa del equipo contable</div>
+      </div>
+    </div>
+
+    <!-- COMPRAS / TESORERÍA -->
+    <div style="background:var(--bg-3);border:1px solid var(--border);border-radius:var(--r-xl);padding:28px 32px;display:grid;grid-template-columns:2fr 2fr 1.2fr;gap:24px;align-items:start;transition:border-color .25s;" onmouseover="this.style.borderColor='rgba(0,214,143,.25)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.08)'">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+          <div style="width:36px;height:36px;border-radius:8px;background:rgba(76,111,255,.08);border:1px solid rgba(76,111,255,.2);display:flex;align-items:center;justify-content:center;font-size:18px;">💼</div>
+          <div>
+            <div style="font-size:14px;font-weight:700;color:var(--white);">Compras / Tesorería</div>
+            <div style="font-size:11px;color:var(--gray-2);">Control de dispersión · Carolina</div>
+          </div>
+        </div>
+        <div style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin-bottom:8px;opacity:.7;">Situación actual</div>
+        <p style="font-size:13px;color:var(--gray-1);line-height:1.6;">Dispersión banco a banco con proceso quincenal más urgencias manuales. Transferencias a cuentas personales de empleados que afectan su declaración de renta. Sin trazabilidad centralizada por área o tienda.</p>
+      </div>
+      <div>
+        <div style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--green);margin-bottom:8px;">Solución Jeeves</div>
+        <p style="font-size:13px;color:var(--gray-1);line-height:1.6;">+100 proveedores y empleados pagados en minutos desde la plataforma. Transferencias banco a banco en menos de 1 hora. Aprobaciones configurables por monto o proveedor. Dispersión diaria sin esfuerzo manual.</p>
+      </div>
+      <div style="background:rgba(76,111,255,.05);border:1px solid rgba(76,111,255,.15);border-radius:var(--r);padding:14px;text-align:center;">
+        <div style="font-family:'Inter Tight',sans-serif;font-size:22px;font-weight:800;color:#7E9FFF;letter-spacing:-1px;">4–8 h/sem</div>
+        <div style="font-size:11px;color:var(--gray-1);margin-top:4px;line-height:1.4;">Ahorro en tesorería. Reducción de errores de dispersión</div>
+      </div>
+    </div>
+
+    <!-- OPERACIONES DE CAMPO -->
+    <div style="background:var(--bg-3);border:1px solid var(--border);border-radius:var(--r-xl);padding:28px 32px;display:grid;grid-template-columns:2fr 2fr 1.2fr;gap:24px;align-items:start;transition:border-color .25s;" onmouseover="this.style.borderColor='rgba(0,214,143,.25)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.08)'">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+          <div style="width:36px;height:36px;border-radius:8px;background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.2);display:flex;align-items:center;justify-content:center;font-size:18px;">🏪</div>
+          <div>
+            <div style="font-size:14px;font-weight:700;color:var(--white);">Operaciones de Campo</div>
+            <div style="font-size:11px;color:var(--gray-2);">Cajas menores · Reembolsos</div>
+          </div>
+        </div>
+        <div style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin-bottom:8px;opacity:.7;">Situación actual</div>
+        <p style="font-size:13px;color:var(--gray-1);line-height:1.6;">Reembolsos a cuentas personales de empleados. Legalización en Excel con 1–2 horas por persona. Reintegros en ciclo de nómina con demoras. Cajas menores regionales atadas a un banco específico para retirar efectivo.</p>
+      </div>
+      <div>
+        <div style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--green);margin-bottom:8px;">Solución Jeeves</div>
+        <p style="font-size:13px;color:var(--gray-1);line-height:1.6;">Tarjeta virtual por viaje o región con restricciones de categoría. Reembolso por app con foto de factura — legalización en menos de 15 minutos. DiDi/Uber centralizado en tarjeta empresa. Retiros en cualquier cajero sin costo.</p>
+      </div>
+      <div style="background:rgba(201,168,76,.05);border:1px solid rgba(201,168,76,.15);border-radius:var(--r);padding:14px;text-align:center;">
+        <div style="font-family:'Inter Tight',sans-serif;font-size:22px;font-weight:800;color:var(--gold-lt);letter-spacing:-1px;">&lt;15 min</div>
+        <div style="font-size:11px;color:var(--gray-1);margin-top:4px;line-height:1.4;">Legalización por empleado vs. 1–2 h actuales. Cero anticipos en efectivo</div>
+      </div>
+    </div>
+
+    <!-- DIRECTIVOS / ALTA GERENCIA -->
+    <div style="background:linear-gradient(135deg,rgba(201,168,76,.05),var(--bg-3));border:1px solid rgba(201,168,76,.2);border-radius:var(--r-xl);padding:28px 32px;display:grid;grid-template-columns:2fr 2fr 1.2fr;gap:24px;align-items:start;">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+          <div style="width:36px;height:36px;border-radius:8px;background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.3);display:flex;align-items:center;justify-content:center;font-size:18px;">⭐</div>
+          <div>
+            <div style="font-size:14px;font-weight:700;color:var(--white);">Directivos / Alta Gerencia</div>
+            <div style="font-size:11px;color:var(--gold-lt);">7 World Elite incluidas</div>
+          </div>
+        </div>
+        <div style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin-bottom:8px;opacity:.7;">Situación actual</div>
+        <p style="font-size:13px;color:var(--gray-1);line-height:1.6;">Libertad con límites y beneficios no tan claros. Gerentes reportan renta sobre beneficios recibidos vía nómina. Sin tarjeta premium que refleje el nivel ejecutivo de la organización.</p>
+      </div>
+      <div>
+        <div style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-lt);margin-bottom:8px;">Solución Jeeves</div>
+        <p style="font-size:13px;color:var(--gray-1);line-height:1.6;">Tarjeta World Elite Mastercard Black: salas VIP en 1.000+ aeropuertos, seguro médico hasta USD $150K, concierge 24/7, seguro de equipaje y cancelación de viaje. Ciclo 37 días sin interés. Sin retención tributaria sobre beneficios.</p>
+      </div>
+      <div style="background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.2);border-radius:var(--r);padding:14px;text-align:center;">
+        <div style="font-family:'Inter Tight',sans-serif;font-size:16px;font-weight:800;color:var(--gold-lt);letter-spacing:-0.5px;">Beneficios</div>
+        <div style="font-family:'Inter Tight',sans-serif;font-size:16px;font-weight:800;color:var(--gold-lt);letter-spacing:-0.5px;">Premium</div>
+        <div style="font-size:11px;color:var(--gray-1);margin-top:6px;line-height:1.4;">Los mejores beneficios exclusivos de Mastercard para directivos globales</div>
+      </div>
+    </div>
+
+    <!-- MARKETING / PUBLICIDAD -->
+    <div style="background:var(--bg-3);border:1px solid var(--border);border-radius:var(--r-xl);padding:28px 32px;display:grid;grid-template-columns:2fr 2fr 1.2fr;gap:24px;align-items:start;transition:border-color .25s;" onmouseover="this.style.borderColor='rgba(0,214,143,.25)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.08)'">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+          <div style="width:36px;height:36px;border-radius:8px;background:rgba(76,111,255,.08);border:1px solid rgba(76,111,255,.2);display:flex;align-items:center;justify-content:center;font-size:18px;">📢</div>
+          <div>
+            <div style="font-size:14px;font-weight:700;color:var(--white);">Marketing / Publicidad</div>
+            <div style="font-size:11px;color:var(--gray-2);">Gasto digital · Meta Ads · Google</div>
+          </div>
+        </div>
+        <div style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin-bottom:8px;opacity:.7;">Situación actual</div>
+        <p style="font-size:13px;color:var(--gray-1);line-height:1.6;">Sin tarjeta dedicada para publicidad digital. Gastos de Meta Ads y Google Ads mezclados con tarjetas personales o corporativas generales, sin separación por campaña ni control de presupuesto por canal.</p>
+      </div>
+      <div>
+        <div style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--green);margin-bottom:8px;">Solución Jeeves</div>
+        <p style="font-size:13px;color:var(--gray-1);line-height:1.6;">Tarjeta virtual dedicada solo a Meta Ads, Google Ads y pauta digital. Categoría bloqueada para otros comercios. Presupuesto mensual controlado. Exportación automática a Siesa sin conciliación adicional.</p>
+      </div>
+      <div style="background:rgba(76,111,255,.05);border:1px solid rgba(76,111,255,.15);border-radius:var(--r);padding:14px;text-align:center;">
+        <div style="font-family:'Inter Tight',sans-serif;font-size:22px;font-weight:800;color:#7E9FFF;letter-spacing:-1px;">100%</div>
+        <div style="font-size:11px;color:var(--gray-1);margin-top:4px;line-height:1.4;">Control presupuesto digital. Cero gastos no autorizados en tarjeta de marketing</div>
+      </div>
+    </div>
+
+    <!-- RRHH / BIENESTAR -->
+    <div style="background:var(--bg-3);border:1px solid var(--border);border-radius:var(--r-xl);padding:28px 32px;display:grid;grid-template-columns:2fr 2fr 1.2fr;gap:24px;align-items:start;transition:border-color .25s;" onmouseover="this.style.borderColor='rgba(0,214,143,.25)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.08)'">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+          <div style="width:36px;height:36px;border-radius:8px;background:rgba(0,214,143,.08);border:1px solid rgba(0,214,143,.2);display:flex;align-items:center;justify-content:center;font-size:18px;">🎁</div>
+          <div>
+            <div style="font-size:14px;font-weight:700;color:var(--white);">RRHH / Bienestar</div>
+            <div style="font-size:11px;color:var(--gray-2);">Bonos · Beneficios · Compensación</div>
+          </div>
+        </div>
+        <div style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin-bottom:8px;opacity:.7;">Situación actual</div>
+        <p style="font-size:13px;color:var(--gray-1);line-height:1.6;">Bonos y beneficios gestionados fuera de la plataforma financiera. Sin integración con el ERP. Los empleados pagan renta sobre los beneficios recibidos vía nómina. Los gerentes levantan la mano porque los beneficios les generan retención.</p>
+      </div>
+      <div>
+        <div style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--green);margin-bottom:8px;">Solución Jeeves</div>
+        <p style="font-size:13px;color:var(--gray-1);line-height:1.6;">Tarjetas virtuales por evento o beneficio con montos claros, directos y usables desde el momento 1. Los mejores 30 empleados del mes reciben su bono en la tarjeta: sin retención, sin declaración. Control total de uso y registro automático para contabilidad.</p>
+      </div>
+      <div style="background:rgba(0,214,143,.05);border:1px solid rgba(0,214,143,.12);border-radius:var(--r);padding:14px;text-align:center;">
+        <div style="font-family:'Inter Tight',sans-serif;font-size:22px;font-weight:800;color:var(--green);letter-spacing:-1px;">0%</div>
+        <div style="font-size:11px;color:var(--gray-1);margin-top:4px;line-height:1.4;">Retención al empleado en bonos vía tarjeta. Digitalización del proceso de beneficios</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<!-- 06. PROPUESTA PLATINUM -->
+<section id="propuesta">
+<div class="s fu">
+  <div class="s-label">06 — Propuesta Económica</div>
+  <h2 class="s-h">Plan <span class="accent">Platinum</span></h2>
+  <p class="s-p">La solución completa de Jeeves para empresas con operación multi-país y equipos que escalan.</p>
+  <div class="pt-wrap">
+    <div class="pt-top">
+      <div>
+        <div class="pt-price">
+          <div><span class="amount">$12.000</span><span class="period"> USD/año</span></div>
+          <p class="note">$1.000 USD/mes · Pago anual · Sin costos ocultos</p>
+        </div>
+        <div style="margin-top:28px;">
+          <div style="font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-2);margin-bottom:10px;">Usuarios adicionales — precio por asiento</div>
+          <div class="tier-table">
+            <div class="tier-row hdr"><span>Usuarios</span><span>USD/usuario/mes</span></div>
+            <div class="tier-row"><span>Hasta 100</span><span class="price-tier">$10</span></div>
+            <div class="tier-row"><span>101 – 250</span><span class="price-tier">$9</span></div>
+            <div class="tier-row"><span>251 – 500</span><span class="price-tier">$8</span></div>
+            <div class="tier-row"><span>501 – 1.000</span><span class="price-tier">$7</span></div>
+          </div>
+          <p style="font-size:11px;color:var(--gray-2);margin-top:8px;">10% de descuento adicional por pago anual</p>
+        </div>
+      </div>
+      <div>
+        <div class="pt-includes">
+          <div class="pt-item"><div class="pt-check">✓</div><div class="pt-item-text"><h4>7 World Elite Black incluidas</h4><p>Sin costo adicional</p></div></div>
+          <div class="pt-item"><div class="pt-check">✓</div><div class="pt-item-text"><h4>250 tarjetas sin costo</h4><p>Físicas o virtuales + Apple/Google Pay</p></div></div>
+          
+          <div class="pt-item"><div class="pt-check">✓</div><div class="pt-item-text"><h4>Línea de crédito revolvente</h4><p>37 días · Sin garantías · Sin afectar banco</p></div></div>
+          <div class="pt-item"><div class="pt-check">✓</div><div class="pt-item-text"><h4>Pagos a proveedores</h4><p>Locales e internacionales</p></div></div>
+          <div class="pt-item"><div class="pt-check">✓</div><div class="pt-item-text"><h4>Políticas de viaje con IA</h4><p>Por usuario, perfil y tarjeta</p></div></div>
+          <div class="pt-item"><div class="pt-check">✓</div><div class="pt-item-text"><h4>Reembolsos digitales</h4><p>Flujos de aprobación completos</p></div></div>
+          <div class="pt-item"><div class="pt-check">✓</div><div class="pt-item-text"><h4>Integración ERP</h4><p>SAP, Siesa, NetSuite y más</p></div></div>
+          <div class="pt-item"><div class="pt-check">✓</div><div class="pt-item-text"><h4>Agentes de IA</h4><p>Legalización, GL, políticas</p></div></div>
+          <div class="pt-item"><div class="pt-check">✓</div><div class="pt-item-text"><h4>Soporte humano 24/7</h4><p>Persona real · &lt;1h respuesta</p></div></div>
+          <div class="pt-item"><div class="pt-check">✓</div><div class="pt-item-text"><h4>Escalable a México</h4><p>Misma plataforma, ambos mercados</p></div></div>
+          <div class="pt-item"><div class="pt-check">✓</div><div class="pt-item-text"><h4>Retiros en cajero</h4><p>Sin costo adicional de Jeeves</p></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="cashback-box" style="flex-direction:column;align-items:stretch;gap:0;padding:28px 32px;">
+      <div style="display:flex;align-items:center;gap:16px;margin-bottom:20px;">
+        <div class="cb-pct">1%</div>
+        <div>
+          <p style="font-size:15px;font-weight:700;color:var(--white);margin-bottom:4px;">Cashback sobre el 100% del gasto en tarjetas · Primeros 6 meses</p>
+          <p style="font-size:13px;color:rgba(255,255,255,.6);">Sin tope máximo · Sin tasa de interés · Sin costo de envío en tarjetas</p>
+        </div>
+      </div>
+      <div style="background:rgba(0,0,0,.25);border-radius:12px;padding:20px 24px;border:1px solid rgba(201,168,76,.15);">
+        <p style="font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-lt);margin-bottom:16px;">Ejercicio real con números de Ísimo</p>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:16px;">
+          <div style="text-align:center;">
+            <div style="font-family:'Inter Tight',sans-serif;font-size:22px;font-weight:800;color:var(--white);letter-spacing:-1px;">$100.000</div>
+            <div style="font-size:11px;color:var(--gray-1);margin-top:4px;">USD/mes en tarjetas<br><span style="color:var(--gray-2);">≈ COP $420.000.000/mes</span></div>
+          </div>
+          <div style="text-align:center;border-left:1px solid rgba(255,255,255,.08);border-right:1px solid rgba(255,255,255,.08);">
+            <div style="font-family:'Inter Tight',sans-serif;font-size:22px;font-weight:800;color:var(--gold-lt);letter-spacing:-1px;">×6 meses</div>
+            <div style="font-size:11px;color:var(--gray-1);margin-top:4px;">Periodo de cashback<br><span style="color:var(--gray-2);">1% mensual sobre uso</span></div>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-family:'Inter Tight',sans-serif;font-size:22px;font-weight:800;color:var(--green);letter-spacing:-1px;">USD $6.000</div>
+            <div style="font-size:11px;color:var(--gray-1);margin-top:4px;">Recuperado en cashback<br><span style="color:var(--gray-2);">≈ COP $25.200.000</span></div>
+          </div>
+        </div>
+        <div style="background:rgba(0,214,143,.08);border:1px solid rgba(0,214,143,.2);border-radius:10px;padding:12px 16px;text-align:center;">
+          <p style="font-size:14px;color:var(--white);font-weight:600;">Con $100.000 USD/mes en tarjetas, Ísimo recupera el <span style="color:var(--green);">50% de la plataforma</span> solo en cashback — antes de cumplir 6 meses de uso.</p>
+          <p style="font-size:12px;color:var(--gray-1);margin-top:6px;">USD $6.000 recuperados de una inversión de USD $12.000 anuales · En pesos: COP $25.200.000 de retorno sobre COP $50.400.000 invertidos en plataforma (TRM $4.200)</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<hr class="div">
+
+<!-- 06. MARCAS -->
+<section id="marcas">
+<div class="s fu" style="text-align:center;">
+  <div class="s-label" style="justify-content:center;">07 — Confianza</div>
+  <h2 class="s-h">Empresas que ya <span class="accent">confían</span> en Jeeves</h2>
+  <p class="s-p" style="margin:0 auto 40px;">Ísimo se uniría a un ecosistema de empresas líderes en Colombia y Latam que transformaron su gestión financiera.</p>
+
+  <div class="brands-logos-img">
+    <img src="data:image/png;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAIcA8ADASIAAhEBAxEB/8QAHQABAAICAwEBAAAAAAAAAAAAAAYHBQgCAwQBCf/EAFgQAAEDBAECBAQDAwQJEQUJAAABAgMEBQYRBxIhCBMxQRQiUWEycYEVI5EWQlJiCRgkM3KCobLRNDY3OFNVdHV2kpOVsbO0wfEXNXOiwyU5Q0RUVoOUwv/EABQBAQAAAAAAAAAAAAAAAAAAAAD/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIRAxEAPwDTIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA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AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf/Z" alt="Clientes que confían en Jeeves: Procaps, Nu, BMW Motorrad, Petrobras, Conconcreto, Mac Center, PayU, Kavak, H&M, Lululemon, Bodytech, Mercedes, Porsche y más" style="width:100%;height:auto;border-radius:12px;opacity:0.9;" />
+  </div>
+
+  <div class="investors">
+    <div class="inv-t">Respaldados por los mejores inversionistas del mundo</div>
+    <div class="inv-logos">
+      <span class="inv-name">Andreessen Horowitz</span>
+      <span class="inv-name">·</span>
+      <span class="inv-name">Y Combinator</span>
+      <span class="inv-name">·</span>
+      <span class="inv-name">Tencent</span>
+      <span class="inv-name">·</span>
+      <span class="inv-name">GIC</span>
+      <span class="inv-name">·</span>
+      <span class="inv-name">CRV</span>
+    </div>
+  </div>
+</div>
+</section>
+
+<footer>
+  <div class="ft-logo" style="display:flex;align-items:center;justify-content:center;gap:12px;"><span style="display:inline-flex;align-items:center;width:40px;height:40px;flex-shrink:0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 349 349" style="width:100%;height:100%;"><circle fill="#020202" cx="174.49" cy="174.49" r="174.49"/><path fill="#c2ab6d" d="m149.3,178.61h50.39l-7.39-55.71c18.18-1.74,36.37-3.47,54.55-5.21-12.32-13.05-24.63-26.09-36.95-39.14l-35.4,29.84-35.4-29.84c-12.32,13.05-24.63,26.09-36.95,39.14,18.18,1.74,36.37,3.47,54.55,5.21l-7.39,55.71Z"/><polygon fill="#c2ab6d" points="136.43 142.93 96.62 123.51 80.35 140.77 136.03 186.86 136.43 142.93"/><path fill="#c2ab6d" d="m168.35,213.73l-29.96-24.91-19.77,19.98c5.12,9.28,12.08,21.87,17.19,31.15,11.46-4.63,21.07-12.55,32.53-17.18v-9.04Z"/><path fill="#c2ab6d" d="m141.52,250.13c1.41,5.24,2.81,10.48,4.22,15.72l7.13,4.58h43.24l7.13-4.58c1.41-5.24,2.81-10.48,4.22-15.72-10.99-2.57-21.98-5.13-32.97-7.7-10.99,2.57-21.98,5.13-32.97,7.7Z"/><polygon fill="#c2ab6d" points="212.95 186.86 268.63 140.77 252.37 123.51 212.56 142.93 212.95 186.86"/><path fill="#c2ab6d" d="m180.63,213.73v9.04c11.46,4.63,20.68,12.55,32.14,17.18,5.12-9.28,12.47-21.87,17.59-31.15l-19.77-19.98-29.96,24.91Z"/></svg></span><span>Jeeves</span></div>
+  <p>Preparado exclusivamente para Ísimo · Propuesta Platinum · 2026</p>
+  <div class="ft-links">
+    <a href="mailto:camilob@tryjeeves.com">✉ camilob@tryjeeves.com</a>
+    <a href="https://tryjeeves.com" target="_blank">🌐 tryjeeves.com</a>
+    <a href="#">📱 WhatsApp directo</a>
+  </div>
+  <p class="ft-fine">Jeeves no es entidad bancaria en Colombia · Regulado por la SIC · No afecta cupos ni centrales de riesgo<br>Fondos: Andreessen Horowitz · Y Combinator · Tencent · GIC · CRV · © 2026 Jeeves Inc.</p>
+</footer>
+
+<script>
+let currency = 'USD';
+
+function setCurrency(c) {
+  currency = c;
+  document.getElementById('btn-usd').className = 'currency-btn' + (c==='USD'?' active':'');
+  document.getElementById('btn-cop').className = 'currency-btn' + (c==='COP'?' active':'');
+  const lbl = c === 'COP' ? '(COP/mes)' : '(USD/mes)';
+  ['lbl-tarjeta-usd','lbl-cajero-usd','lbl-bonos-usd'].forEach(id => {
+    const el = document.getElementById(id);
+    if(el) el.textContent = lbl;
+  });
+  ['pre-exec','pre-tiq','pre-viat','pre-soft','pre-online','pre-cajero','pre-bonos'].forEach(id => {
+    const el = document.getElementById(id);
+    if(el) el.textContent = c;
+  });
+  document.getElementById('r-currency').textContent = c;
+  // Update placeholders
+  if(c==='COP'){
+    const trm = getTRM();
+    document.getElementById('i-exec').placeholder = Math.round(7000*trm).toLocaleString('es-CO');
+    document.getElementById('i-tiq').placeholder = Math.round(6500*trm).toLocaleString('es-CO');
+  } else {
+    document.getElementById('i-exec').placeholder = '7000';
+    document.getElementById('i-tiq').placeholder = '6500';
+  }
+  calc();
+}
+
+function getTRM(){ return parseFloat(document.getElementById('trm').value)||4200; }
+
+function toUSD(val){
+  if(currency==='COP') return val / getTRM();
+  return val;
+}
+
+function fmt(n, cur){
+  const c = cur || currency;
+  if(c==='COP'){
+    return '$ '+Math.round(n).toLocaleString('es-CO');
+  }
+  if(n===0) return '$0';
+  return '$'+Math.round(n).toLocaleString('en-US');
+}
+
+function calc(){
+  const trm = getTRM();
+  const execRaw   = parseFloat(document.getElementById('i-exec').value)||0;
+  const tiqRaw    = parseFloat(document.getElementById('i-tiq').value)||0;
+  const viatRaw   = parseFloat(document.getElementById('i-viat').value)||0;
+  const softRaw   = parseFloat(document.getElementById('i-soft').value)||0;
+  const onlineRaw = parseFloat(document.getElementById('i-online').value)||0;
+  const cajeroRaw = parseFloat(document.getElementById('i-cajero').value)||0;
+  const bonosRaw  = parseFloat(document.getElementById('i-bonos').value)||0;
+
+  // Convert all to USD for calculation
+  const exec   = toUSD(execRaw);
+  const tiq    = toUSD(tiqRaw);
+  const viat   = toUSD(viatRaw);
+  const soft   = toUSD(softRaw);
+  const online = toUSD(onlineRaw);
+  const cajero = toUSD(cajeroRaw);
+  const bonos  = toUSD(bonosRaw);
+
+  const totalTarjeta = exec+tiq+viat+soft+online;
+
+  const cashback    = totalTarjeta * 0.01 * 6;
+  const ahorCajero  = cajero * 0.025 * 12;
+  const ahorEmpleado= bonos * 0.19 * 12;
+  const ahorGMF     = bonos * 0.004 * 12;
+  const personas    = Math.max(3, Math.ceil(totalTarjeta/4000));
+  const horas       = Math.round(personas * 22 * 0.65);
+  const total       = cashback + ahorCajero + ahorEmpleado + ahorGMF;
+
+  // Display — convert back to selected currency
+  const mul = currency==='COP' ? trm : 1;
+  document.getElementById('r-total-tarjeta').textContent = fmt(totalTarjeta*mul);
+  document.getElementById('r-cashback').textContent      = fmt(cashback*mul);
+  document.getElementById('r-cajero').textContent        = fmt(ahorCajero*mul);
+  document.getElementById('r-bono-emp').textContent      = fmt(ahorEmpleado*mul);
+  document.getElementById('r-gmf').textContent           = fmt(ahorGMF*mul);
+  document.getElementById('r-horas').textContent         = horas+' h';
+  document.getElementById('r-total').innerHTML           = fmt(total*mul)+' <small id="r-currency">'+currency+'</small>';
+}
+
+calc();
+
+const io = new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('vis');});},{threshold:.08});
+document.querySelectorAll('.fu').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
